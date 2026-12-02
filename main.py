@@ -2,7 +2,6 @@
 raw_name = input("Enter customer full name: ")
 raw_phone = input("Enter phone number (e.g. +220 777-1234): ")
 raw_gb = input("Enter data bundle size in GB: ")
-
 # Step 2: Clean and standardize customer inputs
 customer_name = raw_name.strip().title()
 clean_phone = (
@@ -13,15 +12,12 @@ clean_phone = (
     .replace(")", "")
 )
 gb_amount = int(raw_gb.strip())
-
-# Step 3: Billing calculations (in Gambian Dalasi - GMD)
 PRICE_PER_GB = 50.00
-VAT_RATE = 0.15  # 15% telecom VAT
+VAT_RATE = 0.15  
 
 subtotal = gb_amount * PRICE_PER_GB
 vat_amount = round(subtotal * VAT_RATE, 2)
 total_cost = round(subtotal + vat_amount, 2)
-
 # Step 4: Display formatted receipt
 print("\n" + "=" * 40)
 print("     GAMBIA TELECOM DATA RECEIPT")
